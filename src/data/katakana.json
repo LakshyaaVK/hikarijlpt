@@ -1,0 +1,368 @@
+[
+  {
+    "character": "ア",
+    "reading": "a",
+    "type": "gojuon",
+    "row": "a",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a hook hanging in the 'a'tic."
+  },
+  {
+    "character": "イ",
+    "reading": "i",
+    "type": "gojuon",
+    "row": "a",
+    "strokeCount": 2,
+    "mnemonic": "Looks like an 'e'asel ('i'asel)."
+  },
+  {
+    "character": "ウ",
+    "reading": "u",
+    "type": "gojuon",
+    "row": "a",
+    "strokeCount": 3,
+    "mnemonic": "Looks like the hiragana 'u' but with sharp corners."
+  },
+  {
+    "character": "エ",
+    "reading": "e",
+    "type": "gojuon",
+    "row": "a",
+    "strokeCount": 3,
+    "mnemonic": "Looks like the capital letter 'I' or an 'e'ngineering beam."
+  },
+  {
+    "character": "オ",
+    "reading": "o",
+    "type": "gojuon",
+    "row": "a",
+    "strokeCount": 3,
+    "mnemonic": "Looks like a person running with their arms out ('o'ut)."
+  },
+  {
+    "character": "カ",
+    "reading": "ka",
+    "type": "gojuon",
+    "row": "k",
+    "strokeCount": 2,
+    "mnemonic": "Looks like the hiragana 'ka' but simpler."
+  },
+  {
+    "character": "キ",
+    "reading": "ki",
+    "type": "gojuon",
+    "row": "k",
+    "strokeCount": 3,
+    "mnemonic": "Looks like a key ('ki') without the bottom hook."
+  },
+  {
+    "character": "ク",
+    "reading": "ku",
+    "type": "gojuon",
+    "row": "k",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a 'co'ner of a frame."
+  },
+  {
+    "character": "ケ",
+    "reading": "ke",
+    "type": "gojuon",
+    "row": "k",
+    "strokeCount": 3,
+    "mnemonic": "Looks like a 'ke'ttle."
+  },
+  {
+    "character": "コ",
+    "reading": "ko",
+    "type": "gojuon",
+    "row": "k",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a box with a missing side ('co'rner)."
+  },
+  {
+    "character": "サ",
+    "reading": "sa",
+    "type": "gojuon",
+    "row": "s",
+    "strokeCount": 3,
+    "mnemonic": "Looks like a three-prong fork ('sa'lad)."
+  },
+  {
+    "character": "シ",
+    "reading": "shi",
+    "type": "gojuon",
+    "row": "s",
+    "strokeCount": 3,
+    "mnemonic": "Two smile eyes looking up ('shi' smile)."
+  },
+  {
+    "character": "ス",
+    "reading": "su",
+    "type": "gojuon",
+    "row": "s",
+    "strokeCount": 2,
+    "mnemonic": "Looks like hanger straps ('su'spenders)."
+  },
+  {
+    "character": "セ",
+    "reading": "se",
+    "type": "gojuon",
+    "row": "s",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a 'se'ction of a bench."
+  },
+  {
+    "character": "ソ",
+    "reading": "so",
+    "type": "gojuon",
+    "row": "s",
+    "strokeCount": 2
+  },
+  {
+    "character": "タ",
+    "reading": "ta",
+    "type": "gojuon",
+    "row": "t",
+    "strokeCount": 3,
+    "mnemonic": "Looks like a 'ta'ble leg."
+  },
+  {
+    "character": "チ",
+    "reading": "chi",
+    "type": "gojuon",
+    "row": "t",
+    "strokeCount": 3
+  },
+  {
+    "character": "ツ",
+    "reading": "tsu",
+    "type": "gojuon",
+    "row": "t",
+    "strokeCount": 3,
+    "mnemonic": "Three droplets splashing ('tsu'nami)."
+  },
+  {
+    "character": "テ",
+    "reading": "te",
+    "type": "gojuon",
+    "row": "t",
+    "strokeCount": 3,
+    "mnemonic": "Looks like a 'te'lephone pole."
+  },
+  {
+    "character": "ト",
+    "reading": "to",
+    "type": "gojuon",
+    "row": "t",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a 'to'tem pole with a branch."
+  },
+  {
+    "character": "ナ",
+    "reading": "na",
+    "type": "gojuon",
+    "row": "n",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a cross or a sword ('na'gina)."
+  },
+  {
+    "character": "ニ",
+    "reading": "ni",
+    "type": "gojuon",
+    "row": "n",
+    "strokeCount": 2,
+    "mnemonic": "Two horizontal lines ('ni' is two)."
+  },
+  {
+    "character": "ヌ",
+    "reading": "nu",
+    "type": "gojuon",
+    "row": "n",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a needle threader."
+  },
+  {
+    "character": "ネ",
+    "reading": "ne",
+    "type": "gojuon",
+    "row": "n",
+    "strokeCount": 4,
+    "mnemonic": "Looks like a nested bird."
+  },
+  {
+    "character": "ノ",
+    "reading": "no",
+    "type": "gojuon",
+    "row": "n",
+    "strokeCount": 1,
+    "mnemonic": "A simple slant line ('no' line)."
+  },
+  {
+    "character": "ハ",
+    "reading": "ha",
+    "type": "gojuon",
+    "row": "h",
+    "strokeCount": 2,
+    "mnemonic": "Looks like two sides of a 'ha't."
+  },
+  {
+    "character": "ヒ",
+    "reading": "hi",
+    "type": "gojuon",
+    "row": "h",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a heel of a shoe."
+  },
+  {
+    "character": "フ",
+    "reading": "fu",
+    "type": "gojuon",
+    "row": "h",
+    "strokeCount": 1,
+    "mnemonic": "Looks like a flag waving."
+  },
+  {
+    "character": "ヘ",
+    "reading": "he",
+    "type": "gojuon",
+    "row": "h",
+    "strokeCount": 1,
+    "mnemonic": "A mountain peak."
+  },
+  {
+    "character": "ホ",
+    "reading": "ho",
+    "type": "gojuon",
+    "row": "h",
+    "strokeCount": 4,
+    "mnemonic": "Looks like a 'ho'ly cross with arms."
+  },
+  {
+    "character": "マ",
+    "reading": "ma",
+    "type": "gojuon",
+    "row": "m",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a drinking mug handle."
+  },
+  {
+    "character": "ミ",
+    "reading": "mi",
+    "type": "gojuon",
+    "row": "m",
+    "strokeCount": 3,
+    "mnemonic": "Three horizontal strokes ('mi' is three in Japanese)."
+  },
+  {
+    "character": "ム",
+    "reading": "mu",
+    "type": "gojuon",
+    "row": "m",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a mountain peak ('mu'ntain)."
+  },
+  {
+    "character": "メ",
+    "reading": "me",
+    "type": "gojuon",
+    "row": "m",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a cross marks the spot ('me'dal)."
+  },
+  {
+    "character": "モ",
+    "reading": "mo",
+    "type": "gojuon",
+    "row": "m",
+    "strokeCount": 3,
+    "mnemonic": "Looks like the hiragana 'mo' but with sharp corners."
+  },
+  {
+    "character": "ヤ",
+    "reading": "ya",
+    "type": "gojuon",
+    "row": "y",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a 'ya'rd sign."
+  },
+  {
+    "character": "ユ",
+    "reading": "yu",
+    "type": "gojuon",
+    "row": "y",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a 'u' turn."
+  },
+  {
+    "character": "ヨ",
+    "reading": "yo",
+    "type": "gojuon",
+    "row": "y",
+    "strokeCount": 3,
+    "mnemonic": "Looks like a toy block ('yo'-yo)."
+  },
+  {
+    "character": "ラ",
+    "reading": "ra",
+    "type": "gojuon",
+    "row": "r",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a street lamp ('la'mp)."
+  },
+  {
+    "character": "リ",
+    "reading": "ri",
+    "type": "gojuon",
+    "row": "r",
+    "strokeCount": 2,
+    "mnemonic": "Two river reeds."
+  },
+  {
+    "character": "ル",
+    "reading": "ru",
+    "type": "gojuon",
+    "row": "r",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a couple of legs running ('ru'nning)."
+  },
+  {
+    "character": "レ",
+    "reading": "re",
+    "type": "gojuon",
+    "row": "r",
+    "strokeCount": 1,
+    "mnemonic": "Looks like a checkmark ('re'cord check)."
+  },
+  {
+    "character": "ロ",
+    "reading": "ro",
+    "type": "gojuon",
+    "row": "r",
+    "strokeCount": 3,
+    "mnemonic": "A square box ('ro'tund box)."
+  },
+  {
+    "character": "ワ",
+    "reading": "wa",
+    "type": "gojuon",
+    "row": "w",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a wide mouth ('wa'ter glass)."
+  },
+  {
+    "character": "ヲ",
+    "reading": "wo",
+    "type": "gojuon",
+    "row": "w",
+    "strokeCount": 3,
+    "mnemonic": "Looks like a person rowing ('o'ar)."
+  },
+  {
+    "character": "ン",
+    "reading": "n",
+    "type": "gojuon",
+    "row": "n_consonant",
+    "strokeCount": 2,
+    "mnemonic": "A smile with one eye looking up ('n' single)."
+  }
+]

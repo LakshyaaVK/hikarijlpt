@@ -1,0 +1,580 @@
+// Project Hikari — JLPT Learning Platform
+// Prisma Schema — PostgreSQL (Supabase)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─────────────────────────────────────────────
+// ENUMS
+// ─────────────────────────────────────────────
+
+enum JlptLevel {
+  N5
+  N4
+  N3
+  N2
+  N1
+}
+
+enum ContentType {
+  HIRAGANA
+  KATAKANA
+  VOCABULARY
+  GRAMMAR
+  KANJI
+  MIXED
+}
+
+enum Role {
+  STUDENT
+  ADMIN
+}
+
+enum UnitStatus {
+  LOCKED
+  UNLOCKED
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum ProgressStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+  MASTERED
+}
+
+enum QuizType {
+  MULTIPLE_CHOICE
+  FILL_IN
+  MATCHING
+  READING
+  LISTENING
+  MIXED
+}
+
+enum QuestionType {
+  MULTIPLE_CHOICE
+  FILL_IN
+  TRUE_FALSE
+}
+
+enum ContentSource {
+  JMDICT
+  KANJIDIC
+  KANJIVG
+  MANUAL
+}
+
+// ─────────────────────────────────────────────
+// USER & AUTH
+// ─────────────────────────────────────────────
+
+model User {
+  id             String    @id @default(cuid())
+  clerkId        String    @unique
+  email          String    @unique
+  displayName    String?
+  avatarUrl      String?
+  role           Role      @default(STUDENT)
+  currentLevel   JlptLevel @default(N5)
+  onboardingDone Boolean   @default(false)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  // Relations
+  unitProgress ReviewItem[]
+  progress     Progress[]
+  streaks      Streak?
+  bookmarks    Bookmark[]
+  mistakes     Mistake[]
+  attempts     Attempt[]
+  unitProgresses UnitProgress[]
+  reviewHistories ReviewHistory[]
+
+  @@map("users")
+}
+
+// ─────────────────────────────────────────────
+// UNITS & LEARNING PATH
+// ─────────────────────────────────────────────
+
+model Unit {
+  id                 String      @id @default(cuid())
+  title              String
+  slug               String      @unique
+  description        String?
+  level              JlptLevel
+  contentType        ContentType
+  orderIndex         Int
+  masteryThreshold   Float       @default(0.8)
+  isPublished        Boolean     @default(false)
+  iconEmoji          String?
+  estimatedMinutes   Int?
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+
+  // Self-relation for prerequisites
+  prerequisiteUnitId String?
+  prerequisiteUnit   Unit?       @relation("UnitPrerequisite", fields: [prerequisiteUnitId], references: [id])
+  dependentUnits     Unit[]      @relation("UnitPrerequisite")
+
+  // Relations
+  unitLessons    UnitLesson[]
+  unitProgress   UnitProgress[]
+  quizzes        Quiz[]
+
+  @@map("units")
+}
+
+model UnitLesson {
+  id         String @id @default(cuid())
+  unitId     String
+  lessonId   String
+  orderIndex Int
+
+  unit   Unit   @relation(fields: [unitId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([unitId, lessonId])
+  @@map("unit_lessons")
+}
+
+model UnitProgress {
+  id               String     @id @default(cuid())
+  userId           String
+  unitId           String
+  status           UnitStatus @default(LOCKED)
+  masteryScore     Float      @default(0)
+  lessonsCompleted Int        @default(0)
+  unlockedAt       DateTime?
+  completedAt      DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  unit Unit @relation(fields: [unitId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, unitId])
+  @@map("unit_progress")
+}
+
+// ─────────────────────────────────────────────
+// LESSONS
+// ─────────────────────────────────────────────
+
+model Lesson {
+  id          String      @id @default(cuid())
+  title       String
+  slug        String      @unique
+  content     String      @db.Text
+  contentType ContentType
+  jlptLevel   JlptLevel
+  difficulty  Int         @default(1)
+  isPublished Boolean     @default(true)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  // Relations
+  unitLessons UnitLesson[]
+  quizzes     Quiz[]
+  progress    Progress[]
+  lessonTags  LessonTag[]
+
+  @@map("lessons")
+}
+
+// ─────────────────────────────────────────────
+// KANA (Hiragana & Katakana)
+// ─────────────────────────────────────────────
+
+model Hiragana {
+  id             String  @id @default(cuid())
+  character      String  @unique
+  romaji         String
+  strokeOrderSvg String? @db.Text
+  exampleWord    String?
+  exampleReading String?
+  exampleMeaning String?
+  mnemonic       String? @db.Text
+  orderIndex     Int
+  group          String? // vowels, k-row, s-row, etc.
+
+  @@map("hiragana")
+}
+
+model Katakana {
+  id             String  @id @default(cuid())
+  character      String  @unique
+  romaji         String
+  strokeOrderSvg String? @db.Text
+  exampleWord    String?
+  exampleReading String?
+  exampleMeaning String?
+  mnemonic       String? @db.Text
+  orderIndex     Int
+  group          String?
+
+  @@map("katakana")
+}
+
+// ─────────────────────────────────────────────
+// VOCABULARY
+// ─────────────────────────────────────────────
+
+model Vocabulary {
+  id              String         @id @default(cuid())
+  word            String
+  reading         String
+  meaning         String
+  jlptLevel       JlptLevel
+  partOfSpeech    String?
+  exampleSentence String?        @db.Text
+  exampleReading  String?
+  exampleMeaning  String?
+  difficulty      Int            @default(1)
+  group           String?
+  notes           String?        @db.Text
+  contentSource   ContentSource?
+  sourceId        String?
+  isPublished     Boolean        @default(true)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  @@index([jlptLevel])
+  @@index([word])
+  @@map("vocabulary")
+}
+
+// ─────────────────────────────────────────────
+// KANJI
+// ─────────────────────────────────────────────
+
+model Kanji {
+  id             String         @id @default(cuid())
+  character      String         @unique
+  meaning        String
+  onyomi         String?
+  kunyomi        String?
+  strokeCount    Int?
+  strokeOrderSvg String?        @db.Text
+  jlptLevel      JlptLevel
+  gradeLevel     Int?
+  difficulty     Int            @default(1)
+  mnemonic       String?        @db.Text
+  group          String?        // Count 1 to 5, Nature 1, etc.
+  exampleWord    String?
+  exampleReading String?
+  exampleMeaning String?
+  contentSource  ContentSource?
+  sourceId       String?
+  isPublished    Boolean        @default(true)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@index([jlptLevel])
+  @@map("kanji")
+}
+
+// ─────────────────────────────────────────────
+// GRAMMAR
+// ─────────────────────────────────────────────
+
+model Grammar {
+  id             String         @id @default(cuid())
+  title          String
+  slug           String         @unique
+  meaning        String
+  explanation    String         @db.Text
+  structure      String
+  whenToUse      String?        @db.Text
+  whenNotToUse   String?        @db.Text
+  commonMistakes String?        @db.Text
+  comparison     String?        @db.Text
+  jlptLevel      JlptLevel
+  difficulty     Int            @default(1)
+  orderIndex     Int
+  isPublished    Boolean        @default(true)
+  contentSource  ContentSource?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  // Relations
+  examples GrammarExample[]
+
+  @@index([jlptLevel])
+  @@map("grammar")
+}
+
+model GrammarExample {
+  id         String @id @default(cuid())
+  grammarId  String
+  japanese   String
+  reading    String?
+  english    String
+  orderIndex Int
+
+  grammar Grammar @relation(fields: [grammarId], references: [id], onDelete: Cascade)
+
+  @@map("grammar_examples")
+}
+
+// ─────────────────────────────────────────────
+// QUIZZES & ASSESSMENTS
+// ─────────────────────────────────────────────
+
+model Quiz {
+  id          String   @id @default(cuid())
+  title       String
+  lessonId    String?
+  unitId      String?
+  type        QuizType @default(MULTIPLE_CHOICE)
+  timeLimit   Int? // seconds
+  passScore   Float    @default(0.7)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  lesson    Lesson?    @relation(fields: [lessonId], references: [id], onDelete: SetNull)
+  unit      Unit?      @relation(fields: [unitId], references: [id], onDelete: SetNull)
+  questions Question[]
+  attempts  Attempt[]
+
+  @@map("quizzes")
+}
+
+model Question {
+  id           String        @id @default(cuid())
+  quizId       String
+  questionText String        @db.Text
+  questionType QuestionType  @default(MULTIPLE_CHOICE)
+  explanation  String?       @db.Text
+  points       Int           @default(1)
+  orderIndex   Int
+  contentRef   String? // Reference to vocab/kanji/grammar ID
+  contentType  ContentType?
+
+  // Relations
+  quiz     Quiz      @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  options  Option[]
+  mistakes Mistake[]
+
+  @@map("questions")
+}
+
+model Option {
+  id         String  @id @default(cuid())
+  questionId String
+  text       String
+  isCorrect  Boolean @default(false)
+  orderIndex Int
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@map("options")
+}
+
+// ─────────────────────────────────────────────
+// MOCK TESTS
+// ─────────────────────────────────────────────
+
+model MockTest {
+  id             String    @id @default(cuid())
+  title          String
+  jlptLevel      JlptLevel
+  timeLimit      Int // total minutes
+  sections       Json // [{name, timeLimit, questionIds}]
+  passPercentage Float     @default(0.6)
+  isPublished    Boolean   @default(true)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  // Relations
+  attempts Attempt[]
+
+  @@map("mock_tests")
+}
+
+// ─────────────────────────────────────────────
+// USER PROGRESS & SRS
+// ─────────────────────────────────────────────
+
+model ReviewItem {
+  id             String      @id @default(cuid())
+  userId         String
+  contentType    ContentType
+  contentId      String
+  easeFactor     Float       @default(2.5)
+  interval       Int         @default(0) // days
+  repetitions    Int         @default(0)
+  difficulty     Float       @default(0)
+  stability      Float       @default(0)
+  state          Int         @default(0)
+  lapses         Int         @default(0)
+  nextReviewAt   DateTime
+  lastReviewedAt DateTime?
+  lastResult     String?     // "again" | "hard" | "good" | "easy"
+  totalReviews   Int         @default(0)
+  correctReviews Int         @default(0)
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @default(now()) @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, contentType, contentId])
+  @@index([userId, nextReviewAt])
+  @@map("review_items")
+}
+
+model Progress {
+  id          String         @id @default(cuid())
+  userId      String
+  lessonId    String?
+  contentType ContentType
+  contentId   String
+  status      ProgressStatus @default(NOT_STARTED)
+  score       Float?
+  timeSpent   Int? // seconds
+  completedAt DateTime?
+  createdAt   DateTime       @default(now())
+
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson? @relation(fields: [lessonId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, contentType, contentId])
+  @@map("progress")
+}
+
+model Attempt {
+  id           String   @id @default(cuid())
+  userId       String
+  quizId       String?
+  mockTestId   String?
+  score        Float
+  totalPoints  Int
+  earnedPoints Int
+  timeTaken    Int? // seconds
+  answers      Json // [{questionId, selectedOptionId, isCorrect}]
+  createdAt    DateTime @default(now())
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  quiz     Quiz?     @relation(fields: [quizId], references: [id], onDelete: SetNull)
+  mockTest MockTest? @relation(fields: [mockTestId], references: [id], onDelete: SetNull)
+
+  @@map("attempts")
+}
+
+model Streak {
+  id            String    @id @default(cuid())
+  userId        String    @unique
+  currentStreak Int       @default(0)
+  longestStreak Int       @default(0)
+  lastStudyDate DateTime?
+  totalXp       Int       @default(0)
+  level         Int       @default(1)
+  dailyGoal     Int       @default(20)
+  todayReviews  Int       @default(0)
+  todayDate     DateTime? // reset counter daily
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("streaks")
+}
+
+model Bookmark {
+  id          String      @id @default(cuid())
+  userId      String
+  contentType ContentType
+  contentId   String
+  createdAt   DateTime    @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, contentType, contentId])
+  @@map("bookmarks")
+}
+
+model Mistake {
+  id            String       @id @default(cuid())
+  userId        String
+  questionId    String
+  contentType   ContentType?
+  contentId     String?
+  userAnswer    String?
+  correctAnswer String?
+  reviewedAt    DateTime?
+  createdAt     DateTime     @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@map("mistakes")
+}
+
+// ─────────────────────────────────────────────
+// SUPPORTING TABLES
+// ─────────────────────────────────────────────
+
+model AudioFile {
+  id          String      @id @default(cuid())
+  contentType ContentType
+  contentId   String
+  url         String
+  duration    Int? // milliseconds
+  createdAt   DateTime    @default(now())
+
+  @@map("audio_files")
+}
+
+model Image {
+  id          String      @id @default(cuid())
+  contentType ContentType
+  contentId   String
+  url         String
+  altText     String?
+  createdAt   DateTime    @default(now())
+
+  @@map("images")
+}
+
+model Tag {
+  id   String @id @default(cuid())
+  name String @unique
+  slug String @unique
+
+  lessonTags LessonTag[]
+
+  @@map("tags")
+}
+
+model LessonTag {
+  lessonId String
+  tagId    String
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  tag    Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([lessonId, tagId])
+  @@map("lesson_tags")
+}
+
+model ReviewHistory {
+  id             String      @id @default(cuid())
+  userId         String
+  contentType    ContentType
+  contentId      String
+  rating         Int         // 1=again, 2=hard, 3=good, 4=easy
+  easeFactor     Float       // snapshot at time of review
+  interval       Int         // interval assigned
+  timeTaken      Int?        // seconds spent on this card
+  createdAt      DateTime    @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("review_history")
+}

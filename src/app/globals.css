@@ -1,0 +1,275 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Premium Japanese-inspired Theme ─── */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Custom brand colors */
+  --color-hikari: var(--hikari);
+  --color-hikari-foreground: var(--hikari-foreground);
+  --color-sakura: var(--sakura);
+  --color-sakura-foreground: var(--sakura-foreground);
+  --color-matcha: var(--matcha);
+  --color-matcha-foreground: var(--matcha-foreground);
+  --color-fuji: var(--fuji);
+  --color-fuji-foreground: var(--fuji-foreground);
+  --color-sumi: var(--sumi);
+  --color-umi: var(--umi);
+}
+
+:root {
+  --background: oklch(0.985 0.002 250);
+  --foreground: oklch(0.14 0.02 260);
+  --card: oklch(0.995 0.001 250);
+  --card-foreground: oklch(0.14 0.02 260);
+  --popover: oklch(0.995 0.001 250);
+  --popover-foreground: oklch(0.14 0.02 260);
+  --primary: oklch(0.55 0.22 264);
+  --primary-foreground: oklch(0.99 0.002 264);
+  --secondary: oklch(0.955 0.015 264);
+  --secondary-foreground: oklch(0.35 0.08 264);
+  --muted: oklch(0.955 0.008 260);
+  --muted-foreground: oklch(0.50 0.03 260);
+  --accent: oklch(0.94 0.025 264);
+  --accent-foreground: oklch(0.35 0.08 264);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.91 0.01 260);
+  --input: oklch(0.91 0.01 260);
+  --ring: oklch(0.55 0.22 264);
+  --chart-1: oklch(0.55 0.22 264);
+  --chart-2: oklch(0.72 0.14 340);
+  --chart-3: oklch(0.68 0.16 145);
+  --chart-4: oklch(0.70 0.18 55);
+  --chart-5: oklch(0.62 0.20 295);
+  --radius: 0.75rem;
+
+  /* Brand palette */
+  --hikari: oklch(0.55 0.22 264);
+  --hikari-foreground: oklch(0.99 0.002 264);
+  --sakura: oklch(0.78 0.12 340);
+  --sakura-foreground: oklch(0.25 0.06 340);
+  --matcha: oklch(0.68 0.14 145);
+  --matcha-foreground: oklch(0.20 0.06 145);
+  --fuji: oklch(0.62 0.18 295);
+  --fuji-foreground: oklch(0.98 0.01 295);
+  --sumi: oklch(0.20 0.015 260);
+  --umi: oklch(0.60 0.18 230);
+
+  /* Sidebar */
+  --sidebar: oklch(0.975 0.005 260);
+  --sidebar-foreground: oklch(0.25 0.02 260);
+  --sidebar-primary: oklch(0.55 0.22 264);
+  --sidebar-primary-foreground: oklch(0.99 0.002 264);
+  --sidebar-accent: oklch(0.945 0.02 264);
+  --sidebar-accent-foreground: oklch(0.35 0.08 264);
+  --sidebar-border: oklch(0.92 0.01 260);
+  --sidebar-ring: oklch(0.55 0.22 264);
+}
+
+.dark {
+  --background: oklch(0.115 0.015 260);
+  --foreground: oklch(0.93 0.008 260);
+  --card: oklch(0.155 0.018 260);
+  --card-foreground: oklch(0.93 0.008 260);
+  --popover: oklch(0.155 0.018 260);
+  --popover-foreground: oklch(0.93 0.008 260);
+  --primary: oklch(0.65 0.22 264);
+  --primary-foreground: oklch(0.12 0.02 264);
+  --secondary: oklch(0.22 0.025 264);
+  --secondary-foreground: oklch(0.88 0.02 264);
+  --muted: oklch(0.20 0.015 260);
+  --muted-foreground: oklch(0.63 0.02 260);
+  --accent: oklch(0.22 0.03 264);
+  --accent-foreground: oklch(0.88 0.02 264);
+  --destructive: oklch(0.65 0.22 25);
+  --border: oklch(0.25 0.015 260);
+  --input: oklch(0.25 0.02 260);
+  --ring: oklch(0.65 0.22 264);
+  --chart-1: oklch(0.65 0.22 264);
+  --chart-2: oklch(0.78 0.12 340);
+  --chart-3: oklch(0.72 0.14 145);
+  --chart-4: oklch(0.75 0.16 55);
+  --chart-5: oklch(0.68 0.18 295);
+
+  /* Brand palette (dark) */
+  --hikari: oklch(0.65 0.22 264);
+  --hikari-foreground: oklch(0.12 0.02 264);
+  --sakura: oklch(0.78 0.12 340);
+  --sakura-foreground: oklch(0.15 0.04 340);
+  --matcha: oklch(0.72 0.14 145);
+  --matcha-foreground: oklch(0.12 0.04 145);
+  --fuji: oklch(0.68 0.18 295);
+  --fuji-foreground: oklch(0.12 0.02 295);
+  --sumi: oklch(0.88 0.01 260);
+  --umi: oklch(0.68 0.18 230);
+
+  /* Sidebar */
+  --sidebar: oklch(0.14 0.015 260);
+  --sidebar-foreground: oklch(0.88 0.01 260);
+  --sidebar-primary: oklch(0.65 0.22 264);
+  --sidebar-primary-foreground: oklch(0.12 0.02 264);
+  --sidebar-accent: oklch(0.20 0.025 264);
+  --sidebar-accent-foreground: oklch(0.88 0.02 264);
+  --sidebar-border: oklch(0.25 0.015 260);
+  --sidebar-ring: oklch(0.65 0.22 264);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  html {
+    @apply scroll-smooth font-sans;
+  }
+}
+
+/* ─── Custom Animations ─── */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px oklch(0.55 0.22 264 / 0.3); }
+  50% { box-shadow: 0 0 24px oklch(0.55 0.22 264 / 0.6); }
+}
+
+@keyframes stroke-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    oklch(0.55 0.22 264 / 0.1) 0%,
+    oklch(0.55 0.22 264 / 0.3) 50%,
+    oklch(0.55 0.22 264 / 0.1) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 6s ease infinite;
+}
+
+/* ─── Glassmorphism Utilities ─── */
+
+.glass {
+  backdrop-filter: blur(12px) saturate(180%);
+  background: oklch(0.99 0.002 264 / 0.7);
+  border: 1px solid oklch(0.91 0.01 260 / 0.5);
+}
+
+.dark .glass {
+  background: oklch(0.155 0.018 260 / 0.7);
+  border: 1px solid oklch(0.25 0.015 260 / 0.5);
+}
+
+/* ─── Japanese Character Styling ─── */
+
+.jp-text {
+  font-family: "Noto Sans JP", "Hiragino Sans", "Meiryo", sans-serif;
+}
+
+.jp-heading {
+  font-family: "Noto Serif JP", serif;
+}
+
+/* ─── Scrollbar Styling ─── */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(0.75 0.02 260);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.60 0.02 260);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: oklch(0.35 0.02 260);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.45 0.02 260);
+}

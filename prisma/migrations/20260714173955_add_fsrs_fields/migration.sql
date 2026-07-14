@@ -1,0 +1,8 @@
+-- AlterTable
+ALTER TABLE "review_items" ADD COLUMN     "difficulty" DOUBLE PRECISION NOT NULL DEFAULT 0,
+ADD COLUMN     "lapses" INTEGER NOT NULL DEFAULT 0,
+ADD COLUMN     "stability" DOUBLE PRECISION NOT NULL DEFAULT 0,
+ADD COLUMN     "state" INTEGER NOT NULL DEFAULT 0;
+
+-- AlterTable
+ALTER TABLE "vocabulary" ADD COLUMN     "group" TEXT;

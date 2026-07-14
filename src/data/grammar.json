@@ -1,0 +1,103 @@
+[
+  {
+    "title": "〜です / 〜ます",
+    "slug": "desu-masu",
+    "meaning": "To be (polite form)",
+    "explanation": "This is the most basic polite ending for sentences in Japanese. Use です for nouns and adjectives, and ます for verbs.",
+    "structure": "Noun/Adjective + です\nVerb stem + ます",
+    "whenToUse": "When speaking politely to strangers, teachers, or acquaintances.",
+    "whenNotToUse": "Do not use with close friends or family (use casual form instead).",
+    "commonMistakes": "Do not attach です to casual verbs.",
+    "comparison": "vs だ (casual form)",
+    "jlptLevel": "N5",
+    "difficulty": 1,
+    "orderIndex": 1,
+    "examples": [
+      {
+        "japanese": "私は学生です。",
+        "reading": "わたし は がくせい です。",
+        "english": "I am a student."
+      },
+      {
+        "japanese": "りんごを食べます。",
+        "reading": "りんご を たべます。",
+        "english": "I eat an apple."
+      }
+    ]
+  },
+  {
+    "title": "〜は",
+    "slug": "particle-wa",
+    "meaning": "Topic marker",
+    "explanation": "The particle は (pronounced 'wa') marks the topic of the sentence. It tells the listener what the sentence is going to be about.",
+    "structure": "Topic + は + Description",
+    "whenToUse": "When introducing a new topic or stating a general fact about a topic.",
+    "jlptLevel": "N5",
+    "difficulty": 1,
+    "orderIndex": 2,
+    "examples": [
+      {
+        "japanese": "今日は暑いです。",
+        "reading": "きょう は あつい です。",
+        "english": "As for today, it is hot. (Today is hot.)"
+      }
+    ]
+  },
+  {
+    "title": "〜を",
+    "slug": "particle-wo",
+    "meaning": "Direct object marker",
+    "explanation": "The particle を (pronounced 'o') indicates the direct object of an action verb.",
+    "structure": "Noun + を + Transitive Verb",
+    "jlptLevel": "N5",
+    "difficulty": 1,
+    "orderIndex": 3,
+    "examples": [
+      {
+        "japanese": "本を読みます。",
+        "reading": "ほん を よみます。",
+        "english": "I read a book."
+      }
+    ]
+  },
+  {
+    "title": "〜に (Time/Destination)",
+    "slug": "particle-ni-time-dest",
+    "meaning": "Target, destination, or specific time marker",
+    "explanation": "The particle に indicates the destination of motion, the location of existence, or a specific point in time.",
+    "structure": "Time/Destination + に + Verb",
+    "jlptLevel": "N5",
+    "difficulty": 2,
+    "orderIndex": 4,
+    "examples": [
+      {
+        "japanese": "学校に行きます。",
+        "reading": "がっこう に いきます。",
+        "english": "I go to school."
+      },
+      {
+        "japanese": "七時に起きます。",
+        "reading": "しちじ に おきます。",
+        "english": "I wake up at 7 o'clock."
+      }
+    ]
+  },
+  {
+    "title": "〜ませんか",
+    "slug": "masenka",
+    "meaning": "Would you like to...? (Invitation)",
+    "explanation": "This pattern is used to politely invite someone to do something.",
+    "structure": "Verb stem + ませんか",
+    "whenToUse": "When inviting someone to do an activity with you.",
+    "jlptLevel": "N5",
+    "difficulty": 2,
+    "orderIndex": 5,
+    "examples": [
+      {
+        "japanese": "一緒にお茶を飲みませんか。",
+        "reading": "いっしょ に おちゃ を のみません か。",
+        "english": "Would you like to drink tea together?"
+      }
+    ]
+  }
+]

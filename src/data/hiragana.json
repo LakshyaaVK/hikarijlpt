@@ -1,0 +1,370 @@
+[
+  {
+    "character": "あ",
+    "reading": "a",
+    "type": "gojuon",
+    "row": "a",
+    "strokeCount": 3,
+    "mnemonic": "Looks like 'a' for apple with a cross on top."
+  },
+  {
+    "character": "い",
+    "reading": "i",
+    "type": "gojuon",
+    "row": "a",
+    "strokeCount": 2,
+    "mnemonic": "Two lines that look like two 'i's standing side by side."
+  },
+  {
+    "character": "う",
+    "reading": "u",
+    "type": "gojuon",
+    "row": "a",
+    "strokeCount": 2,
+    "mnemonic": "Looks like an ear ('u' hear with it)."
+  },
+  {
+    "character": "え",
+    "reading": "e",
+    "type": "gojuon",
+    "row": "a",
+    "strokeCount": 2,
+    "mnemonic": "Looks like an exotic bird on a branch."
+  },
+  {
+    "character": "お",
+    "reading": "o",
+    "type": "gojuon",
+    "row": "a",
+    "strokeCount": 3,
+    "mnemonic": "Looks like a person golfing ('o' shot!)."
+  },
+  {
+    "character": "か",
+    "reading": "ka",
+    "type": "gojuon",
+    "row": "k",
+    "strokeCount": 3,
+    "mnemonic": "Looks like a 'ka'yak with a paddle on the right."
+  },
+  {
+    "character": "き",
+    "reading": "ki",
+    "type": "gojuon",
+    "row": "k",
+    "strokeCount": 4,
+    "mnemonic": "Looks like a key ('ki')."
+  },
+  {
+    "character": "く",
+    "reading": "ku",
+    "type": "gojuon",
+    "row": "k",
+    "strokeCount": 1,
+    "mnemonic": "Looks like a open beak of a 'ku'ckoo bird."
+  },
+  {
+    "character": "け",
+    "reading": "ke",
+    "type": "gojuon",
+    "row": "k",
+    "strokeCount": 3,
+    "mnemonic": "Looks like a 'ke'g of beer with a tap on the left."
+  },
+  {
+    "character": "こ",
+    "reading": "ko",
+    "type": "gojuon",
+    "row": "k",
+    "strokeCount": 2,
+    "mnemonic": "Two lines looking like 'co'rners."
+  },
+  {
+    "character": "さ",
+    "reading": "sa",
+    "type": "gojuon",
+    "row": "s",
+    "strokeCount": 3,
+    "mnemonic": "Looks like a key, but mirror image of き (without the second horizontal line)."
+  },
+  {
+    "character": "し",
+    "reading": "shi",
+    "type": "gojuon",
+    "row": "s",
+    "strokeCount": 1,
+    "mnemonic": "Looks like a 'shi'sh kebab hook."
+  },
+  {
+    "character": "す",
+    "reading": "su",
+    "type": "gojuon",
+    "row": "s",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a loop of a 'su'per loop."
+  },
+  {
+    "character": "せ",
+    "reading": "se",
+    "type": "gojuon",
+    "row": "s",
+    "strokeCount": 3,
+    "mnemonic": "Looks like a 'se't of chairs."
+  },
+  {
+    "character": "そ",
+    "reading": "so",
+    "type": "gojuon",
+    "row": "s",
+    "strokeCount": 1,
+    "mnemonic": "Looks like a zigzag sewing stitch ('so'wing)."
+  },
+  {
+    "character": "た",
+    "reading": "ta",
+    "type": "gojuon",
+    "row": "t",
+    "strokeCount": 4,
+    "mnemonic": "Looks like the letters 't' and 'a'."
+  },
+  {
+    "character": "ち",
+    "reading": "chi",
+    "type": "gojuon",
+    "row": "t",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a cheerleader ('chi'rpy) waving a flag."
+  },
+  {
+    "character": "つ",
+    "reading": "tsu",
+    "type": "gojuon",
+    "row": "t",
+    "strokeCount": 1,
+    "mnemonic": "Looks like a 'tsu'nami wave."
+  },
+  {
+    "character": "て",
+    "reading": "te",
+    "type": "gojuon",
+    "row": "t",
+    "strokeCount": 1,
+    "mnemonic": "Looks like a 'te'nacle or a hand."
+  },
+  {
+    "character": "と",
+    "reading": "to",
+    "type": "gojuon",
+    "row": "t",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a 'to'e with a splinter in it."
+  },
+  {
+    "character": "な",
+    "reading": "na",
+    "type": "gojuon",
+    "row": "n",
+    "strokeCount": 4,
+    "mnemonic": "Looks like a nun kneeling in front of a cross."
+  },
+  {
+    "character": "に",
+    "reading": "ni",
+    "type": "gojuon",
+    "row": "n",
+    "strokeCount": 3,
+    "mnemonic": "Looks like a 'ne'st with two twigs on the right."
+  },
+  {
+    "character": "ぬ",
+    "reading": "nu",
+    "type": "gojuon",
+    "row": "n",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a noodle loop with chopsticks."
+  },
+  {
+    "character": "ね",
+    "reading": "ne",
+    "type": "gojuon",
+    "row": "n",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a cat with a 'ne'ko tail loop."
+  },
+  {
+    "character": "の",
+    "reading": "no",
+    "type": "gojuon",
+    "row": "n",
+    "strokeCount": 1,
+    "mnemonic": "Looks like a 'no' entry sign."
+  },
+  {
+    "character": "は",
+    "reading": "ha",
+    "type": "gojuon",
+    "row": "h",
+    "strokeCount": 3,
+    "mnemonic": "Looks like the letter 'h' with a loop on the right."
+  },
+  {
+    "character": "ひ",
+    "reading": "hi",
+    "type": "gojuon",
+    "row": "h",
+    "strokeCount": 1,
+    "mnemonic": "Looks like a big smile ('hi' laughing)."
+  },
+  {
+    "character": "ふ",
+    "reading": "fu",
+    "type": "gojuon",
+    "row": "h",
+    "strokeCount": 4,
+    "mnemonic": "Looks like Mt. 'Fu'ji."
+  },
+  {
+    "character": "へ",
+    "reading": "he",
+    "type": "gojuon",
+    "row": "h",
+    "strokeCount": 1,
+    "mnemonic": "Looks like a mountain 'he'aven peak."
+  },
+  {
+    "character": "ほ",
+    "reading": "ho",
+    "type": "gojuon",
+    "row": "h",
+    "strokeCount": 4,
+    "mnemonic": "Looks like a house with a hot stove chimney."
+  },
+  {
+    "character": "ま",
+    "reading": "ma",
+    "type": "gojuon",
+    "row": "m",
+    "strokeCount": 3,
+    "mnemonic": "Looks like a 'ma'st of a sailboat."
+  },
+  {
+    "character": "み",
+    "reading": "mi",
+    "type": "gojuon",
+    "row": "m",
+    "strokeCount": 2,
+    "mnemonic": "Looks like the number 21 ('mi' is 21st letter)."
+  },
+  {
+    "character": "む",
+    "reading": "mu",
+    "type": "gojuon",
+    "row": "m",
+    "strokeCount": 3,
+    "mnemonic": "Looks like a cow saying 'mu' (moo)."
+  },
+  {
+    "character": "め",
+    "reading": "me",
+    "type": "gojuon",
+    "row": "m",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a cracked eye ('me' is eye in Japanese)."
+  },
+  {
+    "character": "も",
+    "reading": "mo",
+    "type": "gojuon",
+    "row": "m",
+    "strokeCount": 3,
+    "mnemonic": "Looks like a fishhook catching 'mo're fish."
+  },
+  {
+    "character": "や",
+    "reading": "ya",
+    "type": "gojuon",
+    "row": "y",
+    "strokeCount": 3,
+    "mnemonic": "Looks like a 'ya'cht."
+  },
+  {
+    "character": "ゆ",
+    "reading": "yu",
+    "type": "gojuon",
+    "row": "y",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a 'yu'ique fish."
+  },
+  {
+    "character": "よ",
+    "reading": "yo",
+    "type": "gojuon",
+    "row": "y",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a keyhole for 'yo'ur key."
+  },
+  {
+    "character": "ら",
+    "reading": "ra",
+    "type": "gojuon",
+    "row": "r",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a rabbit ('ra'bbit) running."
+  },
+  {
+    "character": "り",
+    "reading": "ri",
+    "type": "gojuon",
+    "row": "r",
+    "strokeCount": 2,
+    "mnemonic": "Two lines looking like 'ri'ver reeds."
+  },
+  {
+    "character": "る",
+    "reading": "ru",
+    "type": "gojuon",
+    "row": "r",
+    "strokeCount": 1,
+    "mnemonic": "Looks like a road with a loop at the end ('ru'te)."
+  },
+  {
+    "character": "れ",
+    "reading": "re",
+    "type": "gojuon",
+    "row": "r",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a runner ('re'cing) with their leg back."
+  },
+  {
+    "character": "ろ",
+    "reading": "ro",
+    "type": "gojuon",
+    "row": "r",
+    "strokeCount": 1,
+    "mnemonic": "Looks like the number 3 ('ro'ad without a loop)."
+  },
+  {
+    "character": "わ",
+    "reading": "wa",
+    "type": "gojuon",
+    "row": "w",
+    "strokeCount": 2,
+    "mnemonic": "Looks like a wasp ('wa'sp) flying up."
+  },
+  {
+    "character": "を",
+    "reading": "wo",
+    "type": "gojuon",
+    "row": "w",
+    "strokeCount": 3,
+    "mnemonic": "Looks like a person jumping over an obstacle ('o'bstacle)."
+  },
+  {
+    "character": "ん",
+    "reading": "n",
+    "type": "gojuon",
+    "row": "n_consonant",
+    "strokeCount": 1,
+    "mnemonic": "Looks like the letter 'n'."
+  }
+]
