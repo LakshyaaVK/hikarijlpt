@@ -172,25 +172,27 @@ export async function completeChapter(unitId: string, chapterIndex: number) {
 
   const currentChapter = groupedSections[chapterIndex];
   if (currentChapter) {
-    // Add each newly learned item to SRS Reviews
-    for (const item of currentChapter.items) {
-      await prisma.reviewItem.upsert({
-        where: {
-          userId_contentType_contentId: {
+    // Add each newly learned item to SRS Reviews in parallel to drastically improve saving speed
+    await Promise.all(
+      currentChapter.items.map((item) =>
+        prisma.reviewItem.upsert({
+          where: {
+            userId_contentType_contentId: {
+              userId: dbUser.id,
+              contentType: unit.contentType,
+              contentId: item.id,
+            },
+          },
+          update: {}, // Keep existing SRS progress if they review it
+          create: {
             userId: dbUser.id,
             contentType: unit.contentType,
             contentId: item.id,
+            nextReviewAt: new Date(), // due immediately!
           },
-        },
-        update: {}, // Keep existing SRS progress if they review it
-        create: {
-          userId: dbUser.id,
-          contentType: unit.contentType,
-          contentId: item.id,
-          nextReviewAt: new Date(), // due immediately!
-        },
-      });
-    }
+        })
+      )
+    );
   }
 
   revalidatePath("/learn");

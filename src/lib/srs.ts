@@ -69,6 +69,22 @@ function buildFsrsCard(card: SRSCard): Card {
     fsrsCard.scheduled_days = card.interval || 0;
   }
 
+  // Enforce FSRS validity rules to prevent FSRSValidationError in the application
+  if (fsrsCard.stability === 0) {
+    fsrsCard.difficulty = 0;
+    fsrsCard.state = State.New;
+    fsrsCard.reps = 0;
+    fsrsCard.scheduled_days = 0;
+  } else {
+    if (fsrsCard.difficulty === 0) {
+      const ease = card.easeFactor || 2.5;
+      fsrsCard.difficulty = Math.max(1, Math.min(10, 10 - (ease - 1.3) * 5));
+    }
+    if (fsrsCard.state === State.New) {
+      fsrsCard.state = State.Review;
+    }
+  }
+
   return fsrsCard;
 }
 

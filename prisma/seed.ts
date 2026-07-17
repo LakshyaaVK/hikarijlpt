@@ -146,7 +146,21 @@ async function main() {
 
   for (const v of vocabData) {
     const existing = await prisma.vocabulary.findFirst({ where: { word: v.word, reading: v.reading } });
-    if (!existing) {
+    if (existing) {
+      await prisma.vocabulary.update({
+        where: { id: existing.id },
+        data: {
+          meaning: v.meaning,
+          partOfSpeech: v.partOfSpeech,
+          exampleSentence: v.exampleSentence,
+          exampleReading: v.exampleReading,
+          exampleMeaning: v.exampleMeaning,
+          difficulty: v.difficulty,
+          notes: v.notes,
+          group: v.group,
+        },
+      });
+    } else {
       const created = await prisma.vocabulary.create({
         data: {
           word: v.word,

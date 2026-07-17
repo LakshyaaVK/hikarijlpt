@@ -2,9 +2,10 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronRight, ChevronLeft, Volume2, Sparkles } from "lucide-react";
+import { ChevronRight, ChevronLeft, Volume2, Sparkles, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import StrokeOrderAnimator, { prefetchStrokeSvg } from "./StrokeOrderAnimator";
 
 export interface FlashcardItem {
   id: string;
@@ -31,9 +32,36 @@ interface FlashcardDeckProps {
 export default function FlashcardDeck({ unitId, unitTitle, items, onComplete, isVocab }: FlashcardDeckProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
+  const [animationKey, setAnimationKey] = useState(0);
 
   const currentItem = items[currentIndex];
   const progress = ((currentIndex) / items.length) * 100;
+
+  useEffect(() => {
+    setAnimationKey(0);
+  }, [currentIndex]);
+
+  useEffect(() => {
+    // Prefetch the next 3 cards to load them instantly when user navigates
+    const prefetchCount = 3;
+    for (let i = 1; i <= prefetchCount; i++) {
+      const nextItem = items[currentIndex + i];
+      if (nextItem) {
+        const nextChar = nextItem.primaryText;
+        const isHir = /^[\u3040-\u309f]$/.test(nextChar);
+        const isKat = /^[\u30a0-\u30ff]$/.test(nextChar);
+        const isKanj = /^[\u4e00-\u9faf]$/.test(nextChar);
+        if (isHir || isKat || isKanj) {
+          prefetchStrokeSvg(nextChar).catch(() => {});
+        }
+      }
+    }
+  }, [currentIndex, items]);
+
+  const isHiragana = /^[\u3040-\u309f]$/.test(currentItem?.primaryText || "");
+  const isKatakana = /^[\u30a0-\u30ff]$/.test(currentItem?.primaryText || "");
+  const isKanji = /^[\u4e00-\u9faf]$/.test(currentItem?.primaryText || "");
+  const shouldAnimate = isHiragana || isKatakana || isKanji;
 
   const playAudio = (text: string, e?: React.MouseEvent) => {
     if (e) {
@@ -126,20 +154,43 @@ export default function FlashcardDeck({ unitId, unitTitle, items, onComplete, is
                 {/* Glow behind the text */}
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-primary/20 blur-[80px] rounded-full pointer-events-none" />
                 
-                {/* Dynamic Font Size based on text length to prevent overflow */}
-                <h2 className={`font-black jp-text text-foreground z-10 drop-shadow-2xl tracking-wide max-w-full px-4 ${
-                  currentItem.primaryText.length <= 2 
-                    ? "text-[8rem] leading-none" 
-                    : currentItem.primaryText.length <= 4 
-                    ? "text-[5.5rem] leading-tight" 
-                    : currentItem.primaryText.length <= 8 
-                    ? "text-[3.8rem] leading-tight py-2" 
-                    : currentItem.primaryText.length <= 12 
-                    ? "text-[2.8rem] leading-normal py-4" 
-                    : "text-[2.1rem] leading-normal py-6"
-                }`}>
-                  {currentItem.primaryText}
-                </h2>
+                {/* Replay Button for Stroke Animation */}
+                {shouldAnimate && (
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation(); // Prevent card from flipping
+                      setAnimationKey((prev) => prev + 1);
+                    }}
+                    className="absolute top-6 right-6 p-4 rounded-full bg-white/5 hover:bg-primary/20 text-muted-foreground hover:text-primary transition-all duration-300 backdrop-blur-md z-20"
+                    aria-label="Replay stroke order animation"
+                  >
+                    <RotateCcw className="h-6 w-6" />
+                  </button>
+                )}
+
+                {shouldAnimate ? (
+                  <div className="z-10 w-60 h-60 flex items-center justify-center relative select-none">
+                    <StrokeOrderAnimator 
+                      key={`${currentItem.primaryText}-${animationKey}`}
+                      character={currentItem.primaryText} 
+                    />
+                  </div>
+                ) : (
+                  /* Dynamic Font Size based on text length to prevent overflow */
+                  <h2 className={`font-black jp-text text-foreground z-10 drop-shadow-2xl tracking-wide max-w-full px-4 ${
+                    currentItem.primaryText.length <= 2 
+                      ? "text-[8rem] leading-none" 
+                      : currentItem.primaryText.length <= 4 
+                      ? "text-[5.5rem] leading-tight" 
+                      : currentItem.primaryText.length <= 8 
+                      ? "text-[3.8rem] leading-tight py-2" 
+                      : currentItem.primaryText.length <= 12 
+                      ? "text-[2.8rem] leading-normal py-4" 
+                      : "text-[2.1rem] leading-normal py-6"
+                  }`}>
+                    {currentItem.primaryText}
+                  </h2>
+                )}
                 
                 <p className="absolute bottom-10 text-sm font-bold text-muted-foreground uppercase tracking-widest flex items-center gap-2">
                   Tap to flip <Sparkles className="h-4 w-4 text-primary" />

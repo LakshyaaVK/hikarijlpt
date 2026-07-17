@@ -16,21 +16,28 @@ async function backfill() {
     const total = item.totalReviews || 0;
     const correct = item.correctReviews || 0;
 
-    // Convert easeFactor to difficulty (ranges from 1.0 to 10.0)
-    // 2.5 easeFactor maps to 4.0 difficulty.
-    // 1.3 easeFactor maps to 10.0 difficulty.
-    // 3.0 easeFactor maps to 1.5 difficulty.
-    const calculatedDifficulty = Math.max(1, Math.min(10, 10 - (ease - 1.3) * 5));
+    // Enforce FSRS validity:
+    // A card is brand new if repetitions === 0, interval === 0, and lastReviewedAt === null.
+    // For new cards, difficulty and stability must both be 0, and state must be State.New.
+    const isNew = reps === 0 && interval === 0 && item.lastReviewedAt === null;
 
-    // Stability is approximately equal to the interval in days under a 0.9 retention target
-    const calculatedStability = interval;
+    let calculatedDifficulty = 0;
+    let calculatedStability = 0;
+    let calculatedState = State.New;
 
-    // Determine state
-    let calculatedState = State.New; // 0
-    if (reps > 0) {
-      calculatedState = State.Review; // 2
-    } else if (item.lastReviewedAt) {
-      calculatedState = State.Learning; // 1
+    if (!isNew) {
+      // Convert easeFactor to difficulty (ranges from 1.0 to 10.0)
+      // 2.5 easeFactor maps to 4.0 difficulty.
+      // 1.3 easeFactor maps to 10.0 difficulty.
+      // 3.0 easeFactor maps to 1.5 difficulty.
+      calculatedDifficulty = Math.max(1, Math.min(10, 10 - (ease - 1.3) * 5));
+      calculatedStability = interval > 0 ? interval : 1.0;
+
+      if (reps > 0) {
+        calculatedState = State.Review; // 2
+      } else if (item.lastReviewedAt) {
+        calculatedState = State.Learning; // 1
+      }
     }
 
     // Determine lapses
