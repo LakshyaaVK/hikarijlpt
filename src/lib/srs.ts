@@ -18,6 +18,7 @@ export interface SRSCard {
   state?: number;
   lapses?: number;
   lastReviewedAt?: Date | null;
+  lastResult?: string | null;
 }
 
 export interface SRSResult extends SRSCard {
@@ -54,6 +55,15 @@ function buildFsrsCard(card: SRSCard): Card {
   }
   if (card.lastReviewedAt) {
     fsrsCard.last_review = new Date(card.lastReviewedAt);
+  }
+
+  // Restore FSRS learning_steps to prevent resetting to 0 between sessions
+  if (fsrsCard.state === State.Learning || fsrsCard.state === State.Relearning) {
+    if (card.lastResult === "good" || card.lastResult === "hard") {
+      fsrsCard.learning_steps = 1;
+    } else {
+      fsrsCard.learning_steps = 0;
+    }
   }
 
   // Legacy fallback conversion for existing SM-2 cards that haven't been backfilled

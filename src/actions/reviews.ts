@@ -8,9 +8,9 @@ import { calculateSM2, calculateNextIntervals } from "@/lib/srs";
 import { XP_REWARDS, getLevelInfo, getStreakMilestoneBonus } from "@/lib/gamification";
 
 /**
- * Fetch all reviews currently due, limited to batches of 20, sorted by oldest first.
+ * Fetch all reviews currently due, limited to configured batch limit, sorted by oldest first.
  */
-export async function getDueReviews(types?: string[], mode: "due" | "cram" = "due") {
+export async function getDueReviews(types?: string[], mode: "due" | "cram" = "due", limit?: number) {
   const clerkUser = await currentUser();
   if (!clerkUser) return [];
 
@@ -39,7 +39,7 @@ export async function getDueReviews(types?: string[], mode: "due" | "cram" = "du
     orderBy: mode === "due" 
       ? { nextReviewAt: "asc" } 
       : { updatedAt: "desc" },
-    take: 20,
+    take: limit,
   });
 
   // Batch hydrate items to resolve N+1 performance bottleneck
@@ -94,6 +94,7 @@ export async function getDueReviews(types?: string[], mode: "due" | "cram" = "du
         state: item.state,
         lapses: item.lapses,
         lastReviewedAt: item.lastReviewedAt,
+        lastResult: item.lastResult,
       }),
     };
   });
@@ -137,6 +138,7 @@ export async function submitReview(
       state: reviewItem.state,
       lapses: reviewItem.lapses,
       lastReviewedAt: reviewItem.lastReviewedAt,
+      lastResult: reviewItem.lastResult,
     };
     const srsResult = calculateSM2(srsCard, rating);
 

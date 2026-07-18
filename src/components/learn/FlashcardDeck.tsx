@@ -97,10 +97,6 @@ export default function FlashcardDeck({ unitId, unitTitle, items, onComplete, is
     if (currentIndex < items.length - 1) {
       setIsFlipped(false);
       setCurrentIndex((prev) => prev + 1);
-    } else {
-      if (onComplete) {
-        onComplete();
-      }
     }
   };
 
@@ -339,21 +335,30 @@ export default function FlashcardDeck({ unitId, unitTitle, items, onComplete, is
       </div>
 
       {/* Controls */}
-      <div className="flex items-center justify-between w-full max-w-sm mt-12">
+      <div className="flex items-center justify-between w-full max-w-md mt-12 gap-4">
         <Button
           variant="outline"
           size="icon"
           onClick={handlePrev}
           disabled={currentIndex === 0}
-          className="h-14 w-14 rounded-full border-white/10 bg-background/50 backdrop-blur-md hover:bg-white/10 transition-all"
+          className="h-14 w-14 rounded-full border-white/10 bg-background/50 backdrop-blur-md hover:bg-white/10 transition-all shrink-0"
         >
           <ChevronLeft className="h-6 w-6" />
         </Button>
+        
+        <Button
+          onClick={onComplete}
+          className="flex-1 h-14 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-black text-lg shadow-lg hover:scale-102 active:scale-98 transition-all"
+        >
+          Finished Learning
+        </Button>
+
         <Button
           onClick={handleNext}
-          className="h-14 px-8 rounded-full shadow-[0_0_40px_-10px_rgba(255,255,255,0.3)] hover:scale-105 transition-all text-lg font-bold"
+          disabled={currentIndex === items.length - 1}
+          className="h-14 px-8 rounded-full shadow-[0_0_40px_-10px_rgba(255,255,255,0.3)] hover:scale-105 transition-all text-lg font-bold shrink-0"
         >
-          {currentIndex === items.length - 1 ? "Finish" : "Next"} <ChevronRight className="ml-2 h-5 w-5" />
+          Next <ChevronRight className="ml-2 h-5 w-5" />
         </Button>
       </div>
     </div>

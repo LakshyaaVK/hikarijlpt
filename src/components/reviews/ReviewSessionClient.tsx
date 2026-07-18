@@ -22,6 +22,7 @@ import { useRouter } from "next/navigation";
 
 interface ReviewSessionClientProps {
   initialItems: any[];
+  initialStreak?: number;
 }
 
 // Format time utility (e.g. 75 seconds -> "01:15")
@@ -31,7 +32,7 @@ function formatTime(seconds: number): string {
   return `${m}:${s}`;
 }
 
-export default function ReviewSessionClient({ initialItems }: ReviewSessionClientProps) {
+export default function ReviewSessionClient({ initialItems, initialStreak = 0 }: ReviewSessionClientProps) {
   const router = useRouter();
   
   const {
@@ -47,12 +48,14 @@ export default function ReviewSessionClient({ initialItems }: ReviewSessionClien
     levelUp,
     newLevel,
     isFinished,
+    streak,
+    sessionHistory,
     handleReveal,
     handleRate,
     handleSkip,
     handleNavigate,
     handleTogglePause,
-  } = useReviewSession(initialItems);
+  } = useReviewSession(initialItems, initialStreak);
 
   // If no items are due
   if (initialItems.length === 0) {
@@ -72,14 +75,20 @@ export default function ReviewSessionClient({ initialItems }: ReviewSessionClien
 
   // End of session summary
   if (isFinished) {
+    // Generate the continue URL (carrying over the current search parameters)
+    const continueUrl = typeof window !== "undefined" && window.location.search 
+      ? `/reviews/session${window.location.search}`
+      : "/reviews/session";
+
     return (
       <SessionSummary
         xpEarned={xpEarned}
         hitDailyGoal={hitDailyGoal}
         levelUp={levelUp}
         newLevel={newLevel}
-        streak={0} // Server action handles streak updates in the DB; we can fetch it dynamically or just pass mock/current
-        history={queue.map((q, idx) => ({ id: q.id, rating: 3 }))} // we can map history from state, but let's pass it
+        streak={streak}
+        history={sessionHistory}
+        continueUrl={continueUrl}
       />
     );
   }

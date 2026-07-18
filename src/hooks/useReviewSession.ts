@@ -10,7 +10,7 @@ export interface SessionHistoryItem {
   rating: 1 | 2 | 3 | 4;
 }
 
-export function useReviewSession(initialItems: any[]) {
+export function useReviewSession(initialItems: any[], initialStreak: number = 0) {
   const [queue, setQueue] = useState<any[]>(initialItems);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isRevealed, setIsRevealed] = useState(false);
@@ -22,6 +22,7 @@ export function useReviewSession(initialItems: any[]) {
   const [hitDailyGoal, setHitDailyGoal] = useState(false);
   const [levelUp, setLevelUp] = useState(false);
   const [newLevel, setNewLevel] = useState(1);
+  const [streak, setStreak] = useState(initialStreak);
   const [isFinished, setIsFinished] = useState(false);
 
   // Time spent on the current card
@@ -82,6 +83,9 @@ export function useReviewSession(initialItems: any[]) {
         if (result.levelUp) {
           setLevelUp(true);
           setNewLevel(result.newLevel);
+        }
+        if (result.streak !== undefined) {
+          setStreak(result.streak);
         }
       })
       .catch((error) => {
@@ -201,6 +205,8 @@ export function useReviewSession(initialItems: any[]) {
     levelUp,
     newLevel,
     isFinished,
+    streak,
+    sessionHistory,
     handleReveal,
     handleRate,
     handleSkip,

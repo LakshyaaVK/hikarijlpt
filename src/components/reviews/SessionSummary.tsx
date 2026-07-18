@@ -14,6 +14,7 @@ interface SessionSummaryProps {
   newLevel: number;
   streak: number;
   history: Array<{ id: string; rating: number }>;
+  continueUrl?: string;
 }
 
 export function SessionSummary({
@@ -23,6 +24,7 @@ export function SessionSummary({
   newLevel,
   streak,
   history,
+  continueUrl,
 }: SessionSummaryProps) {
   const router = useRouter();
 
@@ -199,11 +201,25 @@ export function SessionSummary({
       </div>
 
       {/* Continue Controls */}
-      <div className="w-full pt-4">
+      <div className="w-full pt-4 space-y-3">
+        {continueUrl && (
+          <Button
+            onClick={() => {
+              router.push(continueUrl);
+              // Force next.js to refresh page data
+              router.refresh();
+            }}
+            size="lg"
+            className="w-full h-14 rounded-2xl text-lg font-bold shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all"
+          >
+            Continue Reviewing
+          </Button>
+        )}
         <Button
           onClick={() => router.push("/reviews")}
           size="lg"
-          className="w-full h-14 rounded-2xl text-lg font-bold shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all"
+          variant="outline"
+          className="w-full h-14 rounded-2xl text-lg font-bold shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all border-border/40 hover:bg-muted"
         >
           <ArrowLeft className="mr-2 h-5 w-5" /> Back to Dashboard
         </Button>

@@ -21,9 +21,10 @@ interface LessonEngineProps {
   unitTitle: string;
   chapterIndex: number;
   sections: LessonSection[];
+  isAlreadyCompleted?: boolean;
 }
 
-export function LessonEngine({ unitId, unitSlug, unitTitle, chapterIndex, sections }: LessonEngineProps) {
+export function LessonEngine({ unitId, unitSlug, unitTitle, chapterIndex, sections, isAlreadyCompleted = false }: LessonEngineProps) {
   const router = useRouter();
   // Since sections only has 1 chapter now, we just use the first one
   const currentSection = sections[0];
@@ -36,7 +37,11 @@ export function LessonEngine({ unitId, unitSlug, unitTitle, chapterIndex, sectio
   const allItems = currentSection.items;
 
   const handleFlashcardsDone = () => {
-    setPhase("QUIZ");
+    if (isAlreadyCompleted) {
+      setPhase("CHAPTER_COMPLETE");
+    } else {
+      setPhase("QUIZ");
+    }
   };
 
   const handleQuizPassed = () => {

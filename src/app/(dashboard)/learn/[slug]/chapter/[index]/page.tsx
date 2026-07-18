@@ -41,9 +41,35 @@ export default async function ChapterLessonPage({ params }: { params: Promise<{ 
   let rawItems: any[] = [];
   
   if (unit.contentType === "HIRAGANA") {
-    rawItems = await prisma.hiragana.findMany({ orderBy: { orderIndex: "asc" } });
+    let whereClause = {};
+    if (slug === "hiragana-1") {
+      whereClause = { group: { in: ["a", "k", "s"] } };
+    } else if (slug === "hiragana-2") {
+      whereClause = { group: { in: ["t", "n", "h"] } };
+    } else if (slug === "hiragana-3") {
+      whereClause = { group: { in: ["m", "y", "r", "w"] } };
+    } else if (slug === "hiragana-4") {
+      whereClause = { group: { in: ["n_consonant"] } };
+    }
+    rawItems = await prisma.hiragana.findMany({
+      where: whereClause,
+      orderBy: { orderIndex: "asc" },
+    });
   } else if (unit.contentType === "KATAKANA") {
-    rawItems = await prisma.katakana.findMany({ orderBy: { orderIndex: "asc" } });
+    let whereClause = {};
+    if (slug === "katakana-1") {
+      whereClause = { group: { in: ["a", "k", "s"] } };
+    } else if (slug === "katakana-2") {
+      whereClause = { group: { in: ["t", "n", "h"] } };
+    } else if (slug === "katakana-3") {
+      whereClause = { group: { in: ["m", "y", "r", "w"] } };
+    } else if (slug === "katakana-4") {
+      whereClause = { group: { in: ["n_consonant"] } };
+    }
+    rawItems = await prisma.katakana.findMany({
+      where: whereClause,
+      orderBy: { orderIndex: "asc" },
+    });
   } else if (unit.contentType === "KANJI") {
     rawItems = await prisma.kanji.findMany({ orderBy: { character: "asc" } });
   } else if (unit.contentType === "VOCABULARY") {
@@ -140,6 +166,8 @@ export default async function ChapterLessonPage({ params }: { params: Promise<{ 
     }
   ];
 
+  const isAlreadyCompleted = completedCount > chapterIndex || progress?.status === "COMPLETED";
+
   return (
     <div className="w-full h-full max-w-4xl mx-auto pt-6">
       <LessonEngine
@@ -148,6 +176,7 @@ export default async function ChapterLessonPage({ params }: { params: Promise<{ 
         unitTitle={unit.title}
         chapterIndex={chapterIndex}
         sections={sections}
+        isAlreadyCompleted={isAlreadyCompleted}
       />
     </div>
   );

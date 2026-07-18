@@ -71,12 +71,24 @@ export default function ReviewsDashboardClient({
     });
   };
 
+  // Review batch limit state (read from localStorage)
+  const [reviewLimit, setReviewLimit] = useState("50");
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const savedLimit = localStorage.getItem("hikari-review-limit");
+      if (savedLimit) {
+        setReviewLimit(savedLimit);
+      }
+    }
+  }, []);
+
   const activeTypes = Object.entries(selectedTypes)
     .filter(([_, enabled]) => enabled)
     .map(([type]) => type.toUpperCase())
     .join(",");
 
-  const sessionUrl = `/reviews/session?types=${activeTypes}`;
+  const sessionUrl = `/reviews/session?types=${activeTypes}&limit=${reviewLimit}`;
 
   // Fetch stats with timezone offset in a single call to avoid sequential action delay
   const fetchStats = async () => {
