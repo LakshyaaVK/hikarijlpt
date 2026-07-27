@@ -71,6 +71,17 @@ enum ContentSource {
   MANUAL
 }
 
+enum SubscriptionStatus {
+  CREATED
+  AUTHENTICATED
+  ACTIVE
+  PENDING
+  HALTED
+  CANCELLED
+  COMPLETED
+  EXPIRED
+}
+
 // ─────────────────────────────────────────────
 // USER & AUTH
 // ─────────────────────────────────────────────
@@ -86,6 +97,8 @@ model User {
   onboardingDone Boolean   @default(false)
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @updatedAt
+  isPremium      Boolean   @default(false)
+  premiumUnlockedAt DateTime?
 
   // Relations
   unitProgress ReviewItem[]
@@ -96,8 +109,27 @@ model User {
   attempts     Attempt[]
   unitProgresses UnitProgress[]
   reviewHistories ReviewHistory[]
+  subscriptions Subscription[]
 
   @@map("users")
+}
+
+model Subscription {
+  id                       String             @id @default(cuid())
+  userId                   String
+  razorpaySubscriptionId   String             @unique
+  razorpayPlanId           String
+  status                   SubscriptionStatus @default(CREATED)
+  latestPaymentId          String?            @unique
+  currentPeriodStart       DateTime?
+  currentPeriodEnd         DateTime?
+  cancelledAt              DateTime?
+  createdAt                DateTime           @default(now())
+  updatedAt                DateTime           @updatedAt
+
+  user                     User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("subscriptions")
 }
 
 // ─────────────────────────────────────────────
